@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="FHTW.Swen1.MRP.Tests/FHTW.Swen1.MRP.Tests.csproj" />
+  <Project Path="FHTW.Swen1.MRP/FHTW.Swen1.MRP.csproj" />
+</Solution>
