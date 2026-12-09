@@ -82,6 +82,13 @@ public class MediaHandler : Handler, IHandler
 
             return true;
         }
+        catch (System.Security.SecurityException)
+{
+    _ = args.Respond(HttpStatusCode.Forbidden,
+        new() { ["error"] = "You are not allowed to modify this resource." });
+
+    return true;
+}
         catch (Exception ex)
         {
             _ = args.Respond(HttpStatusCode.InternalServerError,
@@ -121,10 +128,12 @@ public class MediaHandler : Handler, IHandler
             return;
         }
 
+        int userId = Convert.ToInt32(((_IAtom)args.Session.User).ObjectID);
         media.MediaType = media.MediaType.ToUpperInvariant();
-        media.CreatedBy = Convert.ToInt32(((_IAtom)args.Session.User).ObjectID);
+        media.CreatedBy = userId;
 
-        _repository.Create(media);
+        media.BeginEdit(args.Session);
+        media.Save();
 
         _ = args.Respond(HttpStatusCode.Created,
             JsonSerializer.SerializeToNode(media, _jsonOptions)!.AsObject());
@@ -136,7 +145,7 @@ public class MediaHandler : Handler, IHandler
 
     private void GetAllMedia(HttpRestServerEventArgs args)
     {
-        List<Media> media = _repository.GetAll();
+        IEnumerable<Media> media = _repository.GetAll();
 
         _ = args.Respond(HttpStatusCode.OK,
             new(){["media"] = JsonSerializer.SerializeToNode(media, _jsonOptions)});
@@ -148,7 +157,7 @@ public class MediaHandler : Handler, IHandler
 
     private void GetMedia(HttpRestServerEventArgs args, int id)
     {
-        Media? media = _repository.GetById(id);
+        Media? media = _repository.Get(id);
 
         if (media == null)
         {
@@ -182,7 +191,7 @@ public class MediaHandler : Handler, IHandler
             return;
         }
 
-        Media? existingMedia = _repository.GetById(id);
+        Media? existingMedia = _repository.Get(id);
 
         if (existingMedia == null)
         {
@@ -221,11 +230,15 @@ public class MediaHandler : Handler, IHandler
             return;
         }
 
-        updatedMedia.MediaType = updatedMedia.MediaType.ToUpperInvariant();
-        updatedMedia.Id = id;
-        updatedMedia.CreatedBy = userId;
+        existingMedia.Title = updatedMedia.Title;
+        existingMedia.Description = updatedMedia.Description;
+        existingMedia.MediaType = updatedMedia.MediaType.ToUpperInvariant();
+        existingMedia.ReleaseYear = updatedMedia.ReleaseYear;
+        existingMedia.Genres = updatedMedia.Genres;
+        existingMedia.AgeRestriction = updatedMedia.AgeRestriction;
 
-        _repository.Update(updatedMedia);
+        existingMedia.BeginEdit(args.Session);
+        existingMedia.Save();
 
         _ = args.Respond(HttpStatusCode.OK,
             JsonSerializer.SerializeToNode(updatedMedia, _jsonOptions)!.AsObject());
@@ -247,7 +260,7 @@ public class MediaHandler : Handler, IHandler
             return;
         }
 
-        Media? media = _repository.GetById(id);
+        Media? media = _repository.Get(id);
 
         if (media == null)
         {
@@ -273,7 +286,8 @@ public class MediaHandler : Handler, IHandler
             return;
         }
 
-        _repository.Delete(id, userId);
+        media.BeginEdit(args.Session);
+        media.Delete();
 
         _ = args.Respond(HttpStatusCode.OK,
             new() { ["message"] = "Media deleted successfully." });

@@ -37,16 +37,16 @@ public sealed class SessionHandler : Handler, IHandler
 
             Session session = Session.Create(username, password);
 
-            if (session.Valid)
-            {
-                _ = args.Respond(HttpStatusCode.OK,
-                    new() { ["token"] = session.Token });
-            }
-            else 
+            if (!session.Valid)
             {
                 _ = args.Respond(HttpStatusCode.Unauthorized,
-                    new() { ["error"] = "Invalid username or password." }); 
+                    new() { ["error"] = "Invalid username or password." });
+
+                return true;
             }
+            
+            _ = args.Respond(HttpStatusCode.OK,
+                new() { ["token"] = session.Token });
 
             Console.ForegroundColor = ConsoleColor.Green;
             Console.WriteLine($"[{nameof(SessionHandler)}]: Handled {args.Method} {args.Path}.");

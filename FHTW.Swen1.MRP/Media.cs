@@ -1,9 +1,33 @@
-﻿
-namespace FHTW.Swen1.MRP;
+﻿namespace FHTW.Swen1.MRP;
 
-public class Media
+using System.Security;
+
+public class Media: Atom<Media>, IAtom, _IAtom
 {
-    public int Id { get; set; }
+    private int _id;
+    public Media() { }
+    protected override object _ObjectID
+    {
+        get { return _id; }
+        set { _id = Convert.ToInt32(value); }
+    }
+
+    protected override void _CheckEditingSession(EditState state)
+    {
+        if (state == EditState.Saving && _id == 0 && _EditingSession is null)
+            return;
+
+        base._CheckEditingSession(state);
+
+        if (state == EditState.Saving || state == EditState.Deleting)
+        {
+            int userId = Convert.ToInt32(((_IAtom)_EditingSession!.User!).ObjectID);
+
+            if (CreatedBy != userId)
+                throw new SecurityException("User is not allowed to modify this media.");
+        }
+    }
+
     public string Title { get; set; } = "";
     public string? Description { get; set; }
     public string MediaType { get; set; } = "";

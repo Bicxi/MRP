@@ -1,147 +1,92 @@
-﻿using Npgsql;
+﻿namespace FHTW.Swen1.MRP.Repositories;
 
-namespace FHTW.Swen1.MRP.Repositories;
+using FHTW.Swen1.MRP;
+using System.Data;
 
-public class MediaRepository
+public sealed class MediaRepository: Repository<Media>, IRepository<Media>
 {
-    private readonly string _connectionString =
-        "Host=localhost;" +
-        "Port=5432;" +
-        "Database=mrp;" +
-        "Username=postgres;" +
-        "Password=mysecretpassword;";
-
-    public Media Create(Media media)
+    protected override string _TableName
     {
-        using var connection =new NpgsqlConnection(_connectionString);
-        connection.Open();
-
-        string sql = @"
-            INSERT INTO MEDIA
-            (TITLE, DESCRIPTION, MEDIATYPE, RELEASEYEAR,
-             GENRES, AGERESTRICTION, CREATEDBY)
-            VALUES
-            (@title, @description, @type, @year,
-             @genres, @age, @createdBy)
-            RETURNING ID;
-        ";
-
-        using var command = new NpgsqlCommand(sql, connection);
-
-        command.Parameters.AddWithValue("@title", media.Title);
-        command.Parameters.AddWithValue("@description", (object?)media.Description ?? DBNull.Value);
-        command.Parameters.AddWithValue("@type", media.MediaType.ToUpperInvariant());
-        command.Parameters.AddWithValue("@year", (object?)media.ReleaseYear ?? DBNull.Value);
-        command.Parameters.AddWithValue("@genres", media.Genres.ToArray());
-        command.Parameters.AddWithValue("@age", media.AgeRestriction);
-        command.Parameters.AddWithValue("@createdBy", media.CreatedBy);
-
-        media.Id = Convert.ToInt32(command.ExecuteScalar());
-
-        return media;
+        get { return "MEDIA"; }
     }
 
-    public List<Media> GetAll()
+    public override void Save(Media obj, Session? session = null)
     {
-        List<Media> mediaList = new();
+        using IDbConnection cn = _GetConnection();
 
-        using var connection =new NpgsqlConnection(_connectionString);
-        connection.Open();
-
-        string sql = "SELECT * FROM MEDIA ORDER BY ID";
-
-        using var command = new NpgsqlCommand(sql, connection);
-        using var reader = command.ExecuteReader();
-
-        while (reader.Read())
+        if (((_IAtom)obj).ObjectID is int id && id == 0)
         {
-            mediaList.Add(ReadMedia(reader));
+            using IDbCommand cmd = cn.CreateCommand(
+                $"INSERT INTO {_TableName} " +
+                "(TITLE, DESCRIPTION, MEDIATYPE, RELEASEYEAR, GENRES, AGERESTRICTION, CREATEDBY) " +
+                "VALUES (@title, @description, @type, @year, @genres, @age, @createdBy) " +
+                "RETURNING ID");
+
+            object? newId = cmd
+                .WithParam("@title", obj.Title)
+                .WithParam("@description", (object?)obj.Description ?? DBNull.Value)
+                .WithParam("@type", obj.MediaType.ToUpperInvariant())
+                .WithParam("@year", (object?)obj.ReleaseYear ?? DBNull.Value)
+                .WithParam("@genres", obj.Genres.ToArray())
+                .WithParam("@age", obj.AgeRestriction)
+                .WithParam("@createdBy", obj.CreatedBy)
+                .ExecuteScalar();
+
+            ((_IAtom)obj).ObjectID = Convert.ToInt32(newId);
         }
-
-        return mediaList;
-    }
-
-    public Media? GetById(int id)
-    {
-        using var connection = new NpgsqlConnection(_connectionString);
-        connection.Open();
-
-        string sql = "SELECT * FROM MEDIA WHERE ID = @id";
-
-        using var command = new NpgsqlCommand(sql, connection);
-        command.Parameters.AddWithValue("@id", id);
-        using var reader = command.ExecuteReader();
-
-        if (reader.Read())
-            return ReadMedia(reader);
-
-        return null;
-    }
-
-
-    public bool Update(Media media)
-    {
-        using var connection =new NpgsqlConnection(_connectionString);
-        connection.Open();
-
-        string sql = @"
-            UPDATE MEDIA SET
-                TITLE = @title,
-                DESCRIPTION = @description,
-                MEDIATYPE = @type,
-                RELEASEYEAR = @year,
-                GENRES = @genres,
-                AGERESTRICTION = @age
-            WHERE ID = @id AND CREATEDBY = @createdBy;
-        ";
-
-        using var command = new NpgsqlCommand(sql, connection);
-
-        command.Parameters.AddWithValue("@title", media.Title);
-        command.Parameters.AddWithValue("@description", (object?)media.Description ?? DBNull.Value);
-        command.Parameters.AddWithValue("@type", media.MediaType.ToUpperInvariant());
-        command.Parameters.AddWithValue("@year", (object?)media.ReleaseYear ?? DBNull.Value);
-        command.Parameters.AddWithValue("@genres", media.Genres.ToArray());
-        command.Parameters.AddWithValue("@age", media.AgeRestriction);
-        command.Parameters.AddWithValue("@id", media.Id);
-        command.Parameters.AddWithValue("@createdBy", media.CreatedBy);
-
-        return command.ExecuteNonQuery() > 0;
-    }
-
-
-    public bool Delete(int id, int userId)
-    {
-        using var connection = new NpgsqlConnection(_connectionString);
-        connection.Open();
-
-        string sql = @"
-            DELETE FROM MEDIA
-            WHERE ID = @id AND CREATEDBY = @userId;
-        ";
-
-        using var command = new NpgsqlCommand(sql, connection);
-
-        command.Parameters.AddWithValue("@id", id);
-        command.Parameters.AddWithValue("@userId", userId);
-
-        return command.ExecuteNonQuery() > 0;
-    }
-
-    private Media ReadMedia(NpgsqlDataReader reader)
-    {
-        return new Media
+        else
         {
-            Id = reader.GetInt32(reader.GetOrdinal("ID")),
-            Title = reader.GetString(reader.GetOrdinal("TITLE")),
-            Description = reader.IsDBNull(reader.GetOrdinal("DESCRIPTION"))
-                ? null : reader.GetString(reader.GetOrdinal("DESCRIPTION")),
-            MediaType = reader.GetString(reader.GetOrdinal("MEDIATYPE")),
-            ReleaseYear = reader.IsDBNull(reader.GetOrdinal("RELEASEYEAR"))
-                ? null : reader.GetInt32(reader.GetOrdinal("RELEASEYEAR")),
-            Genres = reader.GetFieldValue<string[]>(reader.GetOrdinal("GENRES")).ToList(),
-            AgeRestriction = reader.GetInt32(reader.GetOrdinal("AGERESTRICTION")),
-            CreatedBy = reader.GetInt32(reader.GetOrdinal("CREATEDBY"))
-        };
+            using IDbCommand cmd = cn.CreateCommand(
+                $"UPDATE {_TableName} SET " +
+                "TITLE = @title, " +
+                "DESCRIPTION = @description, " +
+                "MEDIATYPE = @type, " +
+                "RELEASEYEAR = @year, " +
+                "GENRES = @genres, " +
+                "AGERESTRICTION = @age " +
+                "WHERE ID = @id AND CREATEDBY = @createdBy");
+
+            cmd
+                .WithParam("@title", obj.Title)
+                .WithParam("@description", (object?)obj.Description ?? DBNull.Value)
+                .WithParam("@type", obj.MediaType.ToUpperInvariant())
+                .WithParam("@year", (object?)obj.ReleaseYear ?? DBNull.Value)
+                .WithParam("@genres", obj.Genres.ToArray())
+                .WithParam("@age", obj.AgeRestriction)
+                .WithParam("@id", ((_IAtom)obj).ObjectID)
+                .WithParam("@createdBy", obj.CreatedBy)
+                .ExecuteNonQuery();
+        }
+    }
+
+    protected override Media _Refresh(Media obj, IDataReader reader)
+    {
+        ((_IAtom)obj).ObjectID = reader.GetInt("ID");
+
+        obj.Title = reader.GetString("TITLE");
+        obj.Description = reader.IsDBNull(reader.GetOrdinal("DESCRIPTION"))
+            ? null : reader.GetString(reader.GetOrdinal("DESCRIPTION"));
+        obj.MediaType = reader.GetString("MEDIATYPE");
+        int yearIndex = reader.GetOrdinal("RELEASEYEAR");
+        obj.ReleaseYear = reader.IsDBNull(yearIndex)
+            ? null : reader.GetInt32(yearIndex);
+        obj.Genres = ((string[])reader.GetValue(reader.GetOrdinal("GENRES"))).ToList();
+        obj.AgeRestriction = reader.GetInt("AGERESTRICTION");
+        obj.CreatedBy = reader.GetInt("CREATEDBY");
+
+        return obj;
+    }
+
+    public override void Delete(Media obj, Session? session = null)
+    {
+        using IDbConnection cn = _GetConnection();
+
+        using IDbCommand cmd = cn.CreateCommand(
+            $"DELETE FROM {_TableName} " +
+            "WHERE ID = @id AND CREATEDBY = @createdBy");
+
+        cmd.WithParam("@id", ((_IAtom)obj).ObjectID)
+            .WithParam("@createdBy", obj.CreatedBy)
+            .ExecuteNonQuery();
     }
 }

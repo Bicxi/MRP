@@ -36,23 +36,18 @@ public sealed class UserRepository : Repository<User>, IRepository<User>
         }
         else if (obj._Passwd is not null)
         {
-            UpdatePassword(obj);
+            using IDbCommand cmd = cn.CreateCommand(
+                $"UPDATE {_TableName} SET PASSWORDHASH = @hash " +
+                "WHERE ID = @id");
+
+            cmd
+                .WithParam("@hash",
+                    User._HashPassword(obj.UserName, obj._Passwd))
+                .WithParam("@id", ((_IAtom)obj).ObjectID)
+                .ExecuteNonQuery();
+
+            obj._Passwd = null;
         }
-    }
-
-    public void UpdatePassword(User obj)
-    {
-        if (obj._Passwd is null)
-            return;
-
-        using IDbConnection cn = _GetConnection();
-        using IDbCommand cmd = cn.CreateCommand($"UPDATE {_TableName} SET PASSWORDHASH = @hash WHERE ID = @id");
-
-        cmd.WithParam("@hash", User._HashPassword(obj.UserName, obj._Passwd))
-           .WithParam("@id", ((_IAtom)obj).ObjectID)
-           .ExecuteNonQuery();
-
-        obj._Passwd = null;
     }
 
     protected override User _Refresh(User obj, IDataReader reader)
@@ -85,32 +80,4 @@ public sealed class UserRepository : Repository<User>, IRepository<User>
 
         return null;
     }
-
-    public User? GetById(int id)
-    {
-        using IDbConnection cn = _GetConnection();
-        using IDbCommand cmd = cn.CreateCommand($"SELECT * FROM {_TableName} " + "WHERE ID = @id");
-
-        using IDataReader reader = cmd
-            .WithParam("@id", id)
-            .ExecuteReader();
-
-        if (reader.Read())
-        {
-            return _Refresh(new User(), reader);
-        }
-
-        return null;
-    }
-
-    public bool Delete(int userId)
-    {
-        using IDbConnection cn = _GetConnection();
-        using IDbCommand cmd = cn.CreateCommand($"DELETE * FROM {_TableName} " + "WHERE ID = @id");
-
-        cmd.WithParam("@id", userId);
-
-        return cmd.ExecuteNonQuery() > 0;
-    }
-
 }

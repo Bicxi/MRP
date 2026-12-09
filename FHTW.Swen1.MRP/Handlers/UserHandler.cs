@@ -111,6 +111,13 @@ public sealed class UserHandler : Handler, IHandler
 
             return true;
         }
+        catch (System.Security.SecurityException)
+        {
+            _ = args.Respond(HttpStatusCode.Forbidden,
+                new() { ["error"] = "You are not allowed to modify this user." });
+
+            return true;
+        }
         catch (Exception ex)
         {
             _ = args.Respond(HttpStatusCode.InternalServerError,
@@ -186,7 +193,7 @@ public sealed class UserHandler : Handler, IHandler
 
     private void GetUser(HttpRestServerEventArgs args, int id)
     {
-        User? user = _repository.GetById(id);
+        User? user = _repository.Get(id);
 
         if (user == null)
         {
@@ -219,7 +226,7 @@ public sealed class UserHandler : Handler, IHandler
             return;
         }
 
-        User? user = _repository.GetById(id);
+        User? user = _repository.Get(id);
 
         if (user == null)
         {
@@ -245,7 +252,8 @@ public sealed class UserHandler : Handler, IHandler
             return;
         }
 
-        _repository.Delete(userId);
+        user.BeginEdit(args.Session);
+        user.Delete();
 
         _ = args.Respond(HttpStatusCode.OK,
             new() { ["message"] = "User deleted successfully." });

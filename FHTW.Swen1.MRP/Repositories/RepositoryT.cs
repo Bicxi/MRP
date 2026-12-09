@@ -31,7 +31,12 @@ public abstract class Repository<T> : IRepository<T> where T : class, IAtom, new
             return (IRepository<Z>)(object)new UserRepository(); 
         }
 
-        return null!;
+        if(typeof(Z) == typeof(Media))
+        {
+            return (IRepository<Z>)(object)new MediaRepository();
+        }
+
+        throw new NotSupportedException($"No repository registered for {typeof(Z).Name}.");
     }
 
 
