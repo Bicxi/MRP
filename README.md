@@ -2,7 +2,7 @@
 
 REST server in C# (HttpListener) with PostgreSQL in Docker
 
-GitHub: [PASTE LINK HERE]
+GitHub: https://github.com/Bicxi/MRP
 
 ## Requirements
 - .NET SDK (net11.0)
