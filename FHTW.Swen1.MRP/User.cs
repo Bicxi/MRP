@@ -7,7 +7,6 @@ public sealed class User : Atom<User>, IAtom, _IAtom
 {
     internal string? _Passwd = null;
     private int _id;
-
     public User() { }
 
     protected override object _ObjectID

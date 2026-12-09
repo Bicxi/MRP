@@ -8,7 +8,7 @@ public sealed class SessionHandler : Handler, IHandler
 {
     public override bool Handle(HttpRestServerEventArgs args)
     {
-        if (args.Path != "/api/users/login" && args.Path != "/sessions")
+        if (args.Path != "/api/users/login")
             return false;
 
         if (args.Method != HttpMethod.Post)

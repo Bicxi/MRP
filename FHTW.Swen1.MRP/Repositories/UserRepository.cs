@@ -46,7 +46,6 @@ public sealed class UserRepository : Repository<User>, IRepository<User>
             return;
 
         using IDbConnection cn = _GetConnection();
-
         using IDbCommand cmd = cn.CreateCommand($"UPDATE {_TableName} SET PASSWORDHASH = @hash WHERE ID = @id");
 
         cmd.WithParam("@hash", User._HashPassword(obj.UserName, obj._Passwd))
@@ -68,9 +67,7 @@ public sealed class UserRepository : Repository<User>, IRepository<User>
     internal User? LogonUser(string name, string password)
     {
         using IDbConnection cn = _GetConnection();
-
-        using IDbCommand cmd = cn.CreateCommand(
-            $"SELECT * FROM {_TableName} " + "WHERE USERNAME = @username");
+        using IDbCommand cmd = cn.CreateCommand($"SELECT * FROM {_TableName} " + "WHERE USERNAME = @username");
 
         using IDataReader reader = cmd
             .WithParam("@username", name)
@@ -88,4 +85,32 @@ public sealed class UserRepository : Repository<User>, IRepository<User>
 
         return null;
     }
+
+    public User? GetById(int id)
+    {
+        using IDbConnection cn = _GetConnection();
+        using IDbCommand cmd = cn.CreateCommand($"SELECT * FROM {_TableName} " + "WHERE ID = @id");
+
+        using IDataReader reader = cmd
+            .WithParam("@id", id)
+            .ExecuteReader();
+
+        if (reader.Read())
+        {
+            return _Refresh(new User(), reader);
+        }
+
+        return null;
+    }
+
+    public bool Delete(int userId)
+    {
+        using IDbConnection cn = _GetConnection();
+        using IDbCommand cmd = cn.CreateCommand($"DELETE * FROM {_TableName} " + "WHERE ID = @id");
+
+        cmd.WithParam("@id", userId);
+
+        return cmd.ExecuteNonQuery() > 0;
+    }
+
 }
