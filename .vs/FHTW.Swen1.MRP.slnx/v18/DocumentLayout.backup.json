@@ -3,8 +3,8 @@
   "WorkspaceRootPath": "C:\\Users\\bianc\\OneDrive\\Desktop\\Sven\\REPOS\\MRP\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{4945B245-3A4B-86EB-3723-FEFAA9CE8FB7}|FHTW.Swen1.MRP.Tests\\FHTW.Swen1.MRP.Tests.csproj|c:\\users\\bianc\\onedrive\\desktop\\sven\\repos\\mrp\\fhtw.swen1.mrp.tests\\mediatests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{4945B245-3A4B-86EB-3723-FEFAA9CE8FB7}|FHTW.Swen1.MRP.Tests\\FHTW.Swen1.MRP.Tests.csproj|solutionrelative:fhtw.swen1.mrp.tests\\mediatests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{62BD0B4C-3D9A-8593-B3B4-26B6FFBC08AA}|FHTW.Swen1.MRP\\FHTW.Swen1.MRP.csproj|c:\\users\\bianc\\onedrive\\desktop\\sven\\repos\\mrp\\fhtw.swen1.mrp\\fhtw.swen1.mrp.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{62BD0B4C-3D9A-8593-B3B4-26B6FFBC08AA}|FHTW.Swen1.MRP\\FHTW.Swen1.MRP.csproj|solutionrelative:fhtw.swen1.mrp\\fhtw.swen1.mrp.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
     },
     {
       "AbsoluteMoniker": "D:0:0:{62BD0B4C-3D9A-8593-B3B4-26B6FFBC08AA}|FHTW.Swen1.MRP\\FHTW.Swen1.MRP.csproj|c:\\users\\bianc\\onedrive\\desktop\\sven\\repos\\mrp\\fhtw.swen1.mrp\\handlers\\mediahandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -15,68 +15,40 @@
       "RelativeMoniker": "D:0:0:{62BD0B4C-3D9A-8593-B3B4-26B6FFBC08AA}|FHTW.Swen1.MRP\\FHTW.Swen1.MRP.csproj|solutionrelative:fhtw.swen1.mrp\\media.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{62BD0B4C-3D9A-8593-B3B4-26B6FFBC08AA}|FHTW.Swen1.MRP\\FHTW.Swen1.MRP.csproj|c:\\users\\bianc\\onedrive\\desktop\\sven\\repos\\mrp\\fhtw.swen1.mrp\\server\\httprestserver.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{62BD0B4C-3D9A-8593-B3B4-26B6FFBC08AA}|FHTW.Swen1.MRP\\FHTW.Swen1.MRP.csproj|solutionrelative:fhtw.swen1.mrp\\server\\httprestserver.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{4945B245-3A4B-86EB-3723-FEFAA9CE8FB7}|FHTW.Swen1.MRP.Tests\\FHTW.Swen1.MRP.Tests.csproj|c:\\users\\bianc\\onedrive\\desktop\\sven\\repos\\mrp\\fhtw.swen1.mrp.tests\\mediatests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4945B245-3A4B-86EB-3723-FEFAA9CE8FB7}|FHTW.Swen1.MRP.Tests\\FHTW.Swen1.MRP.Tests.csproj|solutionrelative:fhtw.swen1.mrp.tests\\mediatests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{62BD0B4C-3D9A-8593-B3B4-26B6FFBC08AA}|FHTW.Swen1.MRP\\FHTW.Swen1.MRP.csproj|c:\\users\\bianc\\onedrive\\desktop\\sven\\repos\\mrp\\fhtw.swen1.mrp\\handlers\\ihandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{62BD0B4C-3D9A-8593-B3B4-26B6FFBC08AA}|FHTW.Swen1.MRP\\FHTW.Swen1.MRP.csproj|solutionrelative:fhtw.swen1.mrp\\handlers\\ihandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{62BD0B4C-3D9A-8593-B3B4-26B6FFBC08AA}|FHTW.Swen1.MRP\\FHTW.Swen1.MRP.csproj|c:\\users\\bianc\\onedrive\\desktop\\sven\\repos\\mrp\\fhtw.swen1.mrp\\handlers\\handler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{62BD0B4C-3D9A-8593-B3B4-26B6FFBC08AA}|FHTW.Swen1.MRP\\FHTW.Swen1.MRP.csproj|solutionrelative:fhtw.swen1.mrp\\handlers\\handler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{62BD0B4C-3D9A-8593-B3B4-26B6FFBC08AA}|FHTW.Swen1.MRP\\FHTW.Swen1.MRP.csproj|c:\\users\\bianc\\onedrive\\desktop\\sven\\repos\\mrp\\fhtw.swen1.mrp\\server\\httprestservereventargs.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{62BD0B4C-3D9A-8593-B3B4-26B6FFBC08AA}|FHTW.Swen1.MRP\\FHTW.Swen1.MRP.csproj|solutionrelative:fhtw.swen1.mrp\\server\\httprestservereventargs.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{62BD0B4C-3D9A-8593-B3B4-26B6FFBC08AA}|FHTW.Swen1.MRP\\FHTW.Swen1.MRP.csproj|c:\\users\\bianc\\onedrive\\desktop\\sven\\repos\\mrp\\fhtw.swen1.mrp\\session.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{62BD0B4C-3D9A-8593-B3B4-26B6FFBC08AA}|FHTW.Swen1.MRP\\FHTW.Swen1.MRP.csproj|solutionrelative:fhtw.swen1.mrp\\session.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{62BD0B4C-3D9A-8593-B3B4-26B6FFBC08AA}|FHTW.Swen1.MRP\\FHTW.Swen1.MRP.csproj|c:\\users\\bianc\\onedrive\\desktop\\sven\\repos\\mrp\\fhtw.swen1.mrp\\handlers\\userhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{62BD0B4C-3D9A-8593-B3B4-26B6FFBC08AA}|FHTW.Swen1.MRP\\FHTW.Swen1.MRP.csproj|solutionrelative:fhtw.swen1.mrp\\handlers\\userhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{62BD0B4C-3D9A-8593-B3B4-26B6FFBC08AA}|FHTW.Swen1.MRP\\FHTW.Swen1.MRP.csproj|c:\\users\\bianc\\onedrive\\desktop\\sven\\repos\\mrp\\fhtw.swen1.mrp\\session.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{62BD0B4C-3D9A-8593-B3B4-26B6FFBC08AA}|FHTW.Swen1.MRP\\FHTW.Swen1.MRP.csproj|solutionrelative:fhtw.swen1.mrp\\session.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{62BD0B4C-3D9A-8593-B3B4-26B6FFBC08AA}|FHTW.Swen1.MRP\\FHTW.Swen1.MRP.csproj|c:\\users\\bianc\\onedrive\\desktop\\sven\\repos\\mrp\\fhtw.swen1.mrp\\handlers\\sessionhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{62BD0B4C-3D9A-8593-B3B4-26B6FFBC08AA}|FHTW.Swen1.MRP\\FHTW.Swen1.MRP.csproj|solutionrelative:fhtw.swen1.mrp\\handlers\\sessionhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{62BD0B4C-3D9A-8593-B3B4-26B6FFBC08AA}|FHTW.Swen1.MRP\\FHTW.Swen1.MRP.csproj|c:\\users\\bianc\\onedrive\\desktop\\sven\\repos\\mrp\\fhtw.swen1.mrp\\repositories\\sessionrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{62BD0B4C-3D9A-8593-B3B4-26B6FFBC08AA}|FHTW.Swen1.MRP\\FHTW.Swen1.MRP.csproj|solutionrelative:fhtw.swen1.mrp\\repositories\\sessionrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{62BD0B4C-3D9A-8593-B3B4-26B6FFBC08AA}|FHTW.Swen1.MRP\\FHTW.Swen1.MRP.csproj|c:\\users\\bianc\\onedrive\\desktop\\sven\\repos\\mrp\\fhtw.swen1.mrp\\repositories\\mediarepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{62BD0B4C-3D9A-8593-B3B4-26B6FFBC08AA}|FHTW.Swen1.MRP\\FHTW.Swen1.MRP.csproj|solutionrelative:fhtw.swen1.mrp\\repositories\\mediarepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{62BD0B4C-3D9A-8593-B3B4-26B6FFBC08AA}|FHTW.Swen1.MRP\\FHTW.Swen1.MRP.csproj|c:\\users\\bianc\\onedrive\\desktop\\sven\\repos\\mrp\\fhtw.swen1.mrp\\repositories\\repositoryt.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{62BD0B4C-3D9A-8593-B3B4-26B6FFBC08AA}|FHTW.Swen1.MRP\\FHTW.Swen1.MRP.csproj|solutionrelative:fhtw.swen1.mrp\\repositories\\repositoryt.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{62BD0B4C-3D9A-8593-B3B4-26B6FFBC08AA}|FHTW.Swen1.MRP\\FHTW.Swen1.MRP.csproj|c:\\users\\bianc\\onedrive\\desktop\\sven\\repos\\mrp\\fhtw.swen1.mrp\\handlers\\versionhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{62BD0B4C-3D9A-8593-B3B4-26B6FFBC08AA}|FHTW.Swen1.MRP\\FHTW.Swen1.MRP.csproj|solutionrelative:fhtw.swen1.mrp\\handlers\\versionhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{62BD0B4C-3D9A-8593-B3B4-26B6FFBC08AA}|FHTW.Swen1.MRP\\FHTW.Swen1.MRP.csproj|c:\\users\\bianc\\onedrive\\desktop\\sven\\repos\\mrp\\fhtw.swen1.mrp\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{62BD0B4C-3D9A-8593-B3B4-26B6FFBC08AA}|FHTW.Swen1.MRP\\FHTW.Swen1.MRP.csproj|solutionrelative:fhtw.swen1.mrp\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{62BD0B4C-3D9A-8593-B3B4-26B6FFBC08AA}|FHTW.Swen1.MRP\\FHTW.Swen1.MRP.csproj|c:\\users\\bianc\\onedrive\\desktop\\sven\\repos\\mrp\\fhtw.swen1.mrp\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{62BD0B4C-3D9A-8593-B3B4-26B6FFBC08AA}|FHTW.Swen1.MRP\\FHTW.Swen1.MRP.csproj|solutionrelative:fhtw.swen1.mrp\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{62BD0B4C-3D9A-8593-B3B4-26B6FFBC08AA}|FHTW.Swen1.MRP\\FHTW.Swen1.MRP.csproj|c:\\users\\bianc\\onedrive\\desktop\\sven\\repos\\mrp\\fhtw.swen1.mrp\\repositories\\userrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{62BD0B4C-3D9A-8593-B3B4-26B6FFBC08AA}|FHTW.Swen1.MRP\\FHTW.Swen1.MRP.csproj|solutionrelative:fhtw.swen1.mrp\\repositories\\userrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{62BD0B4C-3D9A-8593-B3B4-26B6FFBC08AA}|FHTW.Swen1.MRP\\FHTW.Swen1.MRP.csproj|c:\\users\\bianc\\onedrive\\desktop\\sven\\repos\\mrp\\fhtw.swen1.mrp\\atom.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{62BD0B4C-3D9A-8593-B3B4-26B6FFBC08AA}|FHTW.Swen1.MRP\\FHTW.Swen1.MRP.csproj|solutionrelative:fhtw.swen1.mrp\\atom.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{62BD0B4C-3D9A-8593-B3B4-26B6FFBC08AA}|FHTW.Swen1.MRP\\FHTW.Swen1.MRP.csproj|c:\\users\\bianc\\onedrive\\desktop\\sven\\repos\\mrp\\fhtw.swen1.mrp\\repositories\\_repositoryextensions.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{62BD0B4C-3D9A-8593-B3B4-26B6FFBC08AA}|FHTW.Swen1.MRP\\FHTW.Swen1.MRP.csproj|solutionrelative:fhtw.swen1.mrp\\repositories\\_repositoryextensions.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{62BD0B4C-3D9A-8593-B3B4-26B6FFBC08AA}|FHTW.Swen1.MRP\\FHTW.Swen1.MRP.csproj|c:\\users\\bianc\\onedrive\\desktop\\sven\\repos\\mrp\\fhtw.swen1.mrp\\docker-compose.yml||{8B382828-6202-11D1-8870-0000F87579D2}",
       "RelativeMoniker": "D:0:0:{62BD0B4C-3D9A-8593-B3B4-26B6FFBC08AA}|FHTW.Swen1.MRP\\FHTW.Swen1.MRP.csproj|solutionrelative:fhtw.swen1.mrp\\docker-compose.yml||{8B382828-6202-11D1-8870-0000F87579D2}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{62BD0B4C-3D9A-8593-B3B4-26B6FFBC08AA}|FHTW.Swen1.MRP\\FHTW.Swen1.MRP.csproj|c:\\users\\bianc\\onedrive\\desktop\\sven\\repos\\mrp\\fhtw.swen1.mrp\\handlers\\ihandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{62BD0B4C-3D9A-8593-B3B4-26B6FFBC08AA}|FHTW.Swen1.MRP\\FHTW.Swen1.MRP.csproj|solutionrelative:fhtw.swen1.mrp\\handlers\\ihandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -86,36 +58,21 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 1,
+          "SelectedChildIndex": 0,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 9,
-              "Title": "SessionRepository.cs",
-              "DocumentMoniker": "C:\\Users\\bianc\\OneDrive\\Desktop\\Sven\\REPOS\\MRP\\FHTW.Swen1.MRP\\Repositories\\SessionRepository.cs",
-              "RelativeDocumentMoniker": "FHTW.Swen1.MRP\\Repositories\\SessionRepository.cs",
-              "ToolTip": "C:\\Users\\bianc\\OneDrive\\Desktop\\Sven\\REPOS\\MRP\\FHTW.Swen1.MRP\\Repositories\\SessionRepository.cs",
-              "RelativeToolTip": "FHTW.Swen1.MRP\\Repositories\\SessionRepository.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABYAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-08T17:20:13.736Z",
-              "IsPinned": true,
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "MediaTests.cs",
-              "DocumentMoniker": "C:\\Users\\bianc\\OneDrive\\Desktop\\Sven\\REPOS\\MRP\\FHTW.Swen1.MRP.Tests\\MediaTests.cs",
-              "RelativeDocumentMoniker": "FHTW.Swen1.MRP.Tests\\MediaTests.cs",
-              "ToolTip": "C:\\Users\\bianc\\OneDrive\\Desktop\\Sven\\REPOS\\MRP\\FHTW.Swen1.MRP.Tests\\MediaTests.cs",
-              "RelativeToolTip": "FHTW.Swen1.MRP.Tests\\MediaTests.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAsAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-08T19:55:35.898Z",
+              "Title": "FHTW.Swen1.MRP",
+              "DocumentMoniker": "C:\\Users\\bianc\\OneDrive\\Desktop\\Sven\\REPOS\\MRP\\FHTW.Swen1.MRP\\FHTW.Swen1.MRP.csproj",
+              "RelativeDocumentMoniker": "FHTW.Swen1.MRP\\FHTW.Swen1.MRP.csproj",
+              "ToolTip": "C:\\Users\\bianc\\OneDrive\\Desktop\\Sven\\REPOS\\MRP\\FHTW.Swen1.MRP\\FHTW.Swen1.MRP.csproj",
+              "RelativeToolTip": "FHTW.Swen1.MRP\\FHTW.Swen1.MRP.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-12-09T03:00:13.005Z",
               "EditorCaption": "",
-              "OwnerCaption": "%2"
+              "OwnerCaption": "FHTW.Swen1.MRP"
             },
             {
               "$type": "Bookmark",
@@ -123,43 +80,15 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "HttpRestServerEventArgs.cs",
-              "DocumentMoniker": "C:\\Users\\bianc\\OneDrive\\Desktop\\Sven\\REPOS\\MRP\\FHTW.Swen1.MRP\\Server\\HttpRestServerEventArgs.cs",
-              "RelativeDocumentMoniker": "FHTW.Swen1.MRP\\Server\\HttpRestServerEventArgs.cs",
-              "ToolTip": "C:\\Users\\bianc\\OneDrive\\Desktop\\Sven\\REPOS\\MRP\\FHTW.Swen1.MRP\\Server\\HttpRestServerEventArgs.cs",
-              "RelativeToolTip": "FHTW.Swen1.MRP\\Server\\HttpRestServerEventArgs.cs",
-              "ViewState": "AgIAACIAAAAAAAAAAAAgwC8AAAAmAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-08T12:50:35.113Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "Handler.cs",
-              "DocumentMoniker": "C:\\Users\\bianc\\OneDrive\\Desktop\\Sven\\REPOS\\MRP\\FHTW.Swen1.MRP\\Handlers\\Handler.cs",
-              "RelativeDocumentMoniker": "FHTW.Swen1.MRP\\Handlers\\Handler.cs",
-              "ToolTip": "C:\\Users\\bianc\\OneDrive\\Desktop\\Sven\\REPOS\\MRP\\FHTW.Swen1.MRP\\Handlers\\Handler.cs",
-              "RelativeToolTip": "FHTW.Swen1.MRP\\Handlers\\Handler.cs",
-              "ViewState": "AgIAACEAAAAAAAAAAAAowDMAAAAJAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-08T13:32:36.897Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
               "DocumentIndex": 3,
-              "Title": "HttpRestServer.cs",
-              "DocumentMoniker": "C:\\Users\\bianc\\OneDrive\\Desktop\\Sven\\REPOS\\MRP\\FHTW.Swen1.MRP\\Server\\HttpRestServer.cs",
-              "RelativeDocumentMoniker": "FHTW.Swen1.MRP\\Server\\HttpRestServer.cs",
-              "ToolTip": "C:\\Users\\bianc\\OneDrive\\Desktop\\Sven\\REPOS\\MRP\\FHTW.Swen1.MRP\\Server\\HttpRestServer.cs",
-              "RelativeToolTip": "FHTW.Swen1.MRP\\Server\\HttpRestServer.cs",
-              "ViewState": "AgIAADkAAAAAAAAAAAAmwEsAAAABAAAAAAAAAA==",
+              "Title": "MediaTests.cs",
+              "DocumentMoniker": "C:\\Users\\bianc\\OneDrive\\Desktop\\Sven\\REPOS\\MRP\\FHTW.Swen1.MRP.Tests\\MediaTests.cs",
+              "RelativeDocumentMoniker": "FHTW.Swen1.MRP.Tests\\MediaTests.cs",
+              "ToolTip": "C:\\Users\\bianc\\OneDrive\\Desktop\\Sven\\REPOS\\MRP\\FHTW.Swen1.MRP.Tests\\MediaTests.cs",
+              "RelativeToolTip": "FHTW.Swen1.MRP.Tests\\MediaTests.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAgAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-08T12:50:23.202Z",
+              "WhenOpened": "2026-12-08T19:55:35.898Z",
               "EditorCaption": "",
               "OwnerCaption": "%2"
             },
@@ -171,7 +100,7 @@
               "RelativeDocumentMoniker": "FHTW.Swen1.MRP\\Media.cs",
               "ToolTip": "C:\\Users\\bianc\\OneDrive\\Desktop\\Sven\\REPOS\\MRP\\FHTW.Swen1.MRP\\Media.cs",
               "RelativeToolTip": "FHTW.Swen1.MRP\\Media.cs",
-              "ViewState": "AgIAAAsAAAAAAAAAAAA8wBwAAAAgAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACYAAAAZAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-08T19:24:33.834Z",
               "EditorCaption": "",
@@ -185,7 +114,7 @@
               "RelativeDocumentMoniker": "FHTW.Swen1.MRP\\Handlers\\MediaHandler.cs",
               "ToolTip": "C:\\Users\\bianc\\OneDrive\\Desktop\\Sven\\REPOS\\MRP\\FHTW.Swen1.MRP\\Handlers\\MediaHandler.cs",
               "RelativeToolTip": "FHTW.Swen1.MRP\\Handlers\\MediaHandler.cs",
-              "ViewState": "AgIAANQAAAAAAAAAAAAuwK4AAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAACkAAAAAAAAAAAAwwDUAAAAgAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-08T12:47:47.303Z",
               "EditorCaption": "",
@@ -193,27 +122,41 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "UserHandler.cs",
-              "DocumentMoniker": "C:\\Users\\bianc\\OneDrive\\Desktop\\Sven\\REPOS\\MRP\\FHTW.Swen1.MRP\\Handlers\\UserHandler.cs",
-              "RelativeDocumentMoniker": "FHTW.Swen1.MRP\\Handlers\\UserHandler.cs",
-              "ToolTip": "C:\\Users\\bianc\\OneDrive\\Desktop\\Sven\\REPOS\\MRP\\FHTW.Swen1.MRP\\Handlers\\UserHandler.cs",
-              "RelativeToolTip": "FHTW.Swen1.MRP\\Handlers\\UserHandler.cs",
-              "ViewState": "AgIAAEMAAAAAAAAAAAAgwFMAAAAAAAAAAAAAAA==",
+              "DocumentIndex": 4,
+              "Title": "IHandler.cs",
+              "DocumentMoniker": "C:\\Users\\bianc\\OneDrive\\Desktop\\Sven\\REPOS\\MRP\\FHTW.Swen1.MRP\\Handlers\\IHandler.cs",
+              "RelativeDocumentMoniker": "FHTW.Swen1.MRP\\Handlers\\IHandler.cs",
+              "ToolTip": "C:\\Users\\bianc\\OneDrive\\Desktop\\Sven\\REPOS\\MRP\\FHTW.Swen1.MRP\\Handlers\\IHandler.cs",
+              "RelativeToolTip": "FHTW.Swen1.MRP\\Handlers\\IHandler.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-08T19:37:12.112Z",
+              "WhenOpened": "2026-12-08T13:32:44.276Z",
               "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 5,
+              "Title": "Handler.cs",
+              "DocumentMoniker": "C:\\Users\\bianc\\OneDrive\\Desktop\\Sven\\REPOS\\MRP\\FHTW.Swen1.MRP\\Handlers\\Handler.cs",
+              "RelativeDocumentMoniker": "FHTW.Swen1.MRP\\Handlers\\Handler.cs",
+              "ToolTip": "C:\\Users\\bianc\\OneDrive\\Desktop\\Sven\\REPOS\\MRP\\FHTW.Swen1.MRP\\Handlers\\Handler.cs",
+              "RelativeToolTip": "FHTW.Swen1.MRP\\Handlers\\Handler.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADMAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-08T13:32:36.897Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
               "Title": "Session.cs",
               "DocumentMoniker": "C:\\Users\\bianc\\OneDrive\\Desktop\\Sven\\REPOS\\MRP\\FHTW.Swen1.MRP\\Session.cs",
               "RelativeDocumentMoniker": "FHTW.Swen1.MRP\\Session.cs",
               "ToolTip": "C:\\Users\\bianc\\OneDrive\\Desktop\\Sven\\REPOS\\MRP\\FHTW.Swen1.MRP\\Session.cs",
               "RelativeToolTip": "FHTW.Swen1.MRP\\Session.cs",
-              "ViewState": "AgIAABQAAAAAAAAAAAAwwCkAAAAJAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAFcAAAAXAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-08T15:50:33.829Z",
               "EditorCaption": "",
@@ -221,27 +164,27 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
-              "Title": "SessionHandler.cs",
-              "DocumentMoniker": "C:\\Users\\bianc\\OneDrive\\Desktop\\Sven\\REPOS\\MRP\\FHTW.Swen1.MRP\\Handlers\\SessionHandler.cs",
-              "RelativeDocumentMoniker": "FHTW.Swen1.MRP\\Handlers\\SessionHandler.cs",
-              "ToolTip": "C:\\Users\\bianc\\OneDrive\\Desktop\\Sven\\REPOS\\MRP\\FHTW.Swen1.MRP\\Handlers\\SessionHandler.cs",
-              "RelativeToolTip": "FHTW.Swen1.MRP\\Handlers\\SessionHandler.cs",
-              "ViewState": "AgIAACgAAAAAAAAAAAAgwDoAAAAMAAAAAAAAAA==",
+              "DocumentIndex": 7,
+              "Title": "UserHandler.cs",
+              "DocumentMoniker": "C:\\Users\\bianc\\OneDrive\\Desktop\\Sven\\REPOS\\MRP\\FHTW.Swen1.MRP\\Handlers\\UserHandler.cs",
+              "RelativeDocumentMoniker": "FHTW.Swen1.MRP\\Handlers\\UserHandler.cs",
+              "ToolTip": "C:\\Users\\bianc\\OneDrive\\Desktop\\Sven\\REPOS\\MRP\\FHTW.Swen1.MRP\\Handlers\\UserHandler.cs",
+              "RelativeToolTip": "FHTW.Swen1.MRP\\Handlers\\UserHandler.cs",
+              "ViewState": "AgIAAMQAAAAAAAAAAAAcwHYAAAAYAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-08T15:49:36.229Z",
+              "WhenOpened": "2026-12-08T19:37:12.112Z",
               "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
+              "DocumentIndex": 8,
               "Title": "MediaRepository.cs",
               "DocumentMoniker": "C:\\Users\\bianc\\OneDrive\\Desktop\\Sven\\REPOS\\MRP\\FHTW.Swen1.MRP\\Repositories\\MediaRepository.cs",
               "RelativeDocumentMoniker": "FHTW.Swen1.MRP\\Repositories\\MediaRepository.cs",
               "ToolTip": "C:\\Users\\bianc\\OneDrive\\Desktop\\Sven\\REPOS\\MRP\\FHTW.Swen1.MRP\\Repositories\\MediaRepository.cs",
               "RelativeToolTip": "FHTW.Swen1.MRP\\Repositories\\MediaRepository.cs",
-              "ViewState": "AgIAAHsAAAAAAAAAAAAmwIwAAAA6AAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAFoAAAAFAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-08T19:27:14.039Z",
               "EditorCaption": "",
@@ -249,13 +192,13 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 12,
+              "DocumentIndex": 9,
               "Title": "VersionHandler.cs",
               "DocumentMoniker": "C:\\Users\\bianc\\OneDrive\\Desktop\\Sven\\REPOS\\MRP\\FHTW.Swen1.MRP\\Handlers\\VersionHandler.cs",
               "RelativeDocumentMoniker": "FHTW.Swen1.MRP\\Handlers\\VersionHandler.cs",
               "ToolTip": "C:\\Users\\bianc\\OneDrive\\Desktop\\Sven\\REPOS\\MRP\\FHTW.Swen1.MRP\\Handlers\\VersionHandler.cs",
               "RelativeToolTip": "FHTW.Swen1.MRP\\Handlers\\VersionHandler.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-08T12:48:14.958Z",
               "EditorCaption": "",
@@ -263,73 +206,21 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 11,
-              "Title": "RepositoryT.cs",
-              "DocumentMoniker": "C:\\Users\\bianc\\OneDrive\\Desktop\\Sven\\REPOS\\MRP\\FHTW.Swen1.MRP\\Repositories\\RepositoryT.cs",
-              "RelativeDocumentMoniker": "FHTW.Swen1.MRP\\Repositories\\RepositoryT.cs",
-              "ToolTip": "C:\\Users\\bianc\\OneDrive\\Desktop\\Sven\\REPOS\\MRP\\FHTW.Swen1.MRP\\Repositories\\RepositoryT.cs",
-              "RelativeToolTip": "FHTW.Swen1.MRP\\Repositories\\RepositoryT.cs",
-              "ViewState": "AgIAABwAAAAAAAAAAAAgwCwAAAAIAAAAAAAAAA==",
+              "DocumentIndex": 10,
+              "Title": "_RepositoryExtensions.cs",
+              "DocumentMoniker": "C:\\Users\\bianc\\OneDrive\\Desktop\\Sven\\REPOS\\MRP\\FHTW.Swen1.MRP\\Repositories\\_RepositoryExtensions.cs",
+              "RelativeDocumentMoniker": "FHTW.Swen1.MRP\\Repositories\\_RepositoryExtensions.cs",
+              "ToolTip": "C:\\Users\\bianc\\OneDrive\\Desktop\\Sven\\REPOS\\MRP\\FHTW.Swen1.MRP\\Repositories\\_RepositoryExtensions.cs",
+              "RelativeToolTip": "FHTW.Swen1.MRP\\Repositories\\_RepositoryExtensions.cs",
+              "ViewState": "AgIAABsAAAAAAAAAAAAUwDUAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-08T12:48:52.381Z",
+              "WhenOpened": "2026-12-08T21:07:49.413Z",
               "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 13,
-              "Title": "Program.cs",
-              "DocumentMoniker": "C:\\Users\\bianc\\OneDrive\\Desktop\\Sven\\REPOS\\MRP\\FHTW.Swen1.MRP\\Program.cs",
-              "RelativeDocumentMoniker": "FHTW.Swen1.MRP\\Program.cs",
-              "ToolTip": "C:\\Users\\bianc\\OneDrive\\Desktop\\Sven\\REPOS\\MRP\\FHTW.Swen1.MRP\\Program.cs",
-              "RelativeToolTip": "FHTW.Swen1.MRP\\Program.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAbAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-08T12:52:51.402Z",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 15,
-              "Title": "UserRepository.cs",
-              "DocumentMoniker": "C:\\Users\\bianc\\OneDrive\\Desktop\\Sven\\REPOS\\MRP\\FHTW.Swen1.MRP\\Repositories\\UserRepository.cs",
-              "RelativeDocumentMoniker": "FHTW.Swen1.MRP\\Repositories\\UserRepository.cs",
-              "ToolTip": "C:\\Users\\bianc\\OneDrive\\Desktop\\Sven\\REPOS\\MRP\\FHTW.Swen1.MRP\\Repositories\\UserRepository.cs",
-              "RelativeToolTip": "FHTW.Swen1.MRP\\Repositories\\UserRepository.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAFAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-08T12:49:31.825Z",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 14,
-              "Title": "User.cs",
-              "DocumentMoniker": "C:\\Users\\bianc\\OneDrive\\Desktop\\Sven\\REPOS\\MRP\\FHTW.Swen1.MRP\\User.cs",
-              "RelativeDocumentMoniker": "FHTW.Swen1.MRP\\User.cs",
-              "ToolTip": "C:\\Users\\bianc\\OneDrive\\Desktop\\Sven\\REPOS\\MRP\\FHTW.Swen1.MRP\\User.cs",
-              "RelativeToolTip": "FHTW.Swen1.MRP\\User.cs",
-              "ViewState": "AgIAAAkAAAAAAAAAAAAowFgAAAAJAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-08T16:18:29.507Z",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 16,
-              "Title": "Atom.cs",
-              "DocumentMoniker": "C:\\Users\\bianc\\OneDrive\\Desktop\\Sven\\REPOS\\MRP\\FHTW.Swen1.MRP\\Atom.cs",
-              "RelativeDocumentMoniker": "FHTW.Swen1.MRP\\Atom.cs",
-              "ToolTip": "C:\\Users\\bianc\\OneDrive\\Desktop\\Sven\\REPOS\\MRP\\FHTW.Swen1.MRP\\Atom.cs",
-              "RelativeToolTip": "FHTW.Swen1.MRP\\Atom.cs",
-              "ViewState": "AgIAADcAAAAAAAAAAADwv08AAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-08T16:16:10.839Z",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 17,
+              "DocumentIndex": 11,
               "Title": "docker-compose.yml",
               "DocumentMoniker": "C:\\Users\\bianc\\OneDrive\\Desktop\\Sven\\REPOS\\MRP\\FHTW.Swen1.MRP\\docker-compose.yml",
               "RelativeDocumentMoniker": "FHTW.Swen1.MRP\\docker-compose.yml",
@@ -338,19 +229,7 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAvAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003775|",
               "WhenOpened": "2026-12-08T14:57:42.089Z",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 18,
-              "Title": "IHandler.cs",
-              "DocumentMoniker": "C:\\Users\\bianc\\OneDrive\\Desktop\\Sven\\REPOS\\MRP\\FHTW.Swen1.MRP\\Handlers\\IHandler.cs",
-              "RelativeDocumentMoniker": "FHTW.Swen1.MRP\\Handlers\\IHandler.cs",
-              "ToolTip": "C:\\Users\\bianc\\OneDrive\\Desktop\\Sven\\REPOS\\MRP\\FHTW.Swen1.MRP\\Handlers\\IHandler.cs",
-              "RelativeToolTip": "FHTW.Swen1.MRP\\Handlers\\IHandler.cs",
-              "ViewState": "AgIAAAMAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-08T13:32:44.276Z",
+              "EditorCaption": "",
               "OwnerCaption": "%2"
             }
           ]

@@ -3,7 +3,6 @@ using FHTW.Swen1.MRP.Server;
 
 namespace FHTW.Swen1.MRP;
 
-
 internal class Program
 {
     static async Task Main(string[] args)

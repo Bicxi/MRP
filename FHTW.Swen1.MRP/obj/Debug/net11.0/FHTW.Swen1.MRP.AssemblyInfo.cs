@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("FHTW.Swen1.MRP")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+811aa2ae404f86075b6c19e3052ec3fb043da0d8")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+5b7dbd8303e3c0b1e2231f00062fc43ec3b27cbf")]
 [assembly: System.Reflection.AssemblyProductAttribute("FHTW.Swen1.MRP")]
 [assembly: System.Reflection.AssemblyTitleAttribute("FHTW.Swen1.MRP")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

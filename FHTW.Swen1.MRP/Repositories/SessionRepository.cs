@@ -1,5 +1,4 @@
-﻿
-namespace FHTW.Swen1.MRP.Repositories;
+﻿namespace FHTW.Swen1.MRP.Repositories;
 
 using Npgsql;
 

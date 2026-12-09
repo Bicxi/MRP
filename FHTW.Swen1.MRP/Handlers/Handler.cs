@@ -38,9 +38,6 @@ public abstract class Handler: IHandler
             _ = args.Respond(System.Net.HttpStatusCode.BadRequest,
                 new() { ["error"] = "Invalid JSON format." });
 
-            Console.ForegroundColor = ConsoleColor.Red;
-            Console.WriteLine($"Invalid JSON.");
-
             return;
         }
 

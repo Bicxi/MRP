@@ -1,7 +1,6 @@
-﻿namespace FHTW.Swen1.MRP.Repositories;
+﻿using System.Data;
 
-using FHTW.Swen1.MRP;
-using System.Data;
+namespace FHTW.Swen1.MRP.Repositories;
 
 public sealed class MediaRepository: Repository<Media>, IRepository<Media>
 {

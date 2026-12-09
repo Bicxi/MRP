@@ -6,7 +6,7 @@ using System.Text.Json;
 
 namespace FHTW.Swen1.MRP.Handlers;
 
-public sealed class UserHandler : Handler, IHandler
+public sealed class UserHandler: Handler, IHandler
 {
     private readonly UserRepository _repository = new();
     private readonly JsonSerializerOptions _jsonOptions = new()
@@ -31,9 +31,6 @@ public sealed class UserHandler : Handler, IHandler
 
                 _ = args.Respond(HttpStatusCode.MethodNotAllowed,
                         new() { ["error"] = "Method not allowed." });
-
-                Console.ForegroundColor = ConsoleColor.Red;
-                Console.WriteLine($"[{nameof(SessionHandler)}]: {args.Method} not allowed");
 
                 return true;
             }
@@ -105,9 +102,6 @@ public sealed class UserHandler : Handler, IHandler
         {
             _ = args.Respond(HttpStatusCode.BadRequest,
                 new() { ["error"] = "Invalid JSON format." });
-
-            Console.ForegroundColor = ConsoleColor.Red;
-            Console.WriteLine($"[{nameof(SessionHandler)}]: Invalid JSON.");
 
             return true;
         }
@@ -200,9 +194,6 @@ public sealed class UserHandler : Handler, IHandler
             _ = args.Respond(HttpStatusCode.NotFound,
                 new() { ["error"] = "User not found." });
 
-            Console.ForegroundColor = ConsoleColor.Red;
-            Console.WriteLine($"[{nameof(SessionHandler)}]: User not found.");
-
             return;
         }
 
@@ -220,9 +211,6 @@ public sealed class UserHandler : Handler, IHandler
             _ = args.Respond(HttpStatusCode.Unauthorized,
                 new() { ["error"] = "Authentication required." });
 
-            Console.ForegroundColor = ConsoleColor.Red;
-            Console.WriteLine($"[{nameof(SessionHandler)}]: Auth required.");
-
             return;
         }
 
@@ -233,9 +221,6 @@ public sealed class UserHandler : Handler, IHandler
             _ = args.Respond(HttpStatusCode.NotFound,
                 new() { ["error"] = "User not found." });
 
-            Console.ForegroundColor = ConsoleColor.Red;
-            Console.WriteLine($"[{nameof(SessionHandler)}]: User not found.");
-
             return;
         }
 
@@ -245,9 +230,6 @@ public sealed class UserHandler : Handler, IHandler
         {
             _ = args.Respond(HttpStatusCode.Forbidden,
                 new() { ["error"] = "You cannot delete other users." });
-
-            Console.ForegroundColor = ConsoleColor.Red;
-            Console.WriteLine($"[{nameof(SessionHandler)}]: Deletion forbidden.");
 
             return;
         }
@@ -261,5 +243,4 @@ public sealed class UserHandler : Handler, IHandler
         Console.ForegroundColor = ConsoleColor.Green;
         Console.WriteLine($"[{nameof(SessionHandler)}]: Deletion successfull.");
     }
-
 }

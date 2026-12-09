@@ -1,7 +1,5 @@
 ﻿using System.Data;
-
 namespace FHTW.Swen1.MRP.Repositories;
-
 
 internal static class _RepositoryExtensions
 {
@@ -13,7 +11,6 @@ internal static class _RepositoryExtensions
         return cmd;
     }
 
-
     public static IDbCommand WithParam(this IDbCommand cmd, string name, object? value)
     {
         IDataParameter p = cmd.CreateParameter();
@@ -24,7 +21,6 @@ internal static class _RepositoryExtensions
         return cmd;
     }
 
-
     public static string GetString(this IDataReader re, string name)
     {
         int idx = re.GetOrdinal(name);
@@ -33,7 +29,6 @@ internal static class _RepositoryExtensions
         return re.GetString(idx);
     }
 
-
     public static bool GetBool(this IDataReader re, string name)
     {
         int idx = re.GetOrdinal(name);
@@ -41,7 +36,6 @@ internal static class _RepositoryExtensions
 
         return re.GetBoolean(idx);
     }
-
 
     public static int GetInt(this IDataReader re, string name)
     {

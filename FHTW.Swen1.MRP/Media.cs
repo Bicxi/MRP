@@ -52,7 +52,7 @@ public class Media: Atom<Media>, IAtom, _IAtom
         if (type != "MOVIE" && type != "SERIES" && type != "GAME")
             return false;
 
-        if (ReleaseYear.HasValue && ReleaseYear.Value <= 0)
+        if (ReleaseYear is int year && (year <= 0 || year > 2026))
             return false;
 
         if (Genres == null)

@@ -4,8 +4,6 @@ using System.Text;
 
 namespace FHTW.Swen1.MRP;
 
-
-
 public sealed class Session
 {
     private static readonly TimeSpan _SESSION_DURATION = TimeSpan.FromHours(24);
@@ -43,7 +41,6 @@ public sealed class Session
 
         return session;
     }
-
 
     public static Session? Get(string token)
     {

@@ -1,12 +1,11 @@
-﻿
-using System.Net;
+﻿using System.Net;
 using System.Text.Json;
 using FHTW.Swen1.MRP.Repositories;
 using FHTW.Swen1.MRP.Server;
 
 namespace FHTW.Swen1.MRP.Handlers;
 
-public class MediaHandler : Handler, IHandler
+public class MediaHandler: Handler, IHandler
 {
     private readonly MediaRepository _repository = new();
     private readonly JsonSerializerOptions _jsonOptions = new()
@@ -36,10 +35,8 @@ public class MediaHandler : Handler, IHandler
                     return true;
                 }
 
-                _ = args.Respond(HttpStatusCode.MethodNotAllowed);
-
-                Console.ForegroundColor = ConsoleColor.Red;
-                Console.WriteLine($"[{nameof(SessionHandler)}]: {args.Method} not allowed");
+                _ = args.Respond(HttpStatusCode.MethodNotAllowed,
+                    new() { ["error"] = "Method not allowed." });
 
                 return true;
             }
@@ -77,9 +74,6 @@ public class MediaHandler : Handler, IHandler
             _ = args.Respond(HttpStatusCode.BadRequest,
                 new() { ["error"] = "Invalid JSON format." });
 
-            Console.ForegroundColor = ConsoleColor.Red;
-            Console.WriteLine($"[{nameof(SessionHandler)}]: Invalid JSON.");
-
             return true;
         }
         catch (System.Security.SecurityException)
@@ -94,9 +88,6 @@ public class MediaHandler : Handler, IHandler
             _ = args.Respond(HttpStatusCode.InternalServerError,
                 new() { ["error"] = "Internal server error." });
 
-            Console.ForegroundColor = ConsoleColor.Red;
-            Console.WriteLine($"[{nameof(SessionHandler)}]: {ex.Message}");
-
             return true;
         }
     }
@@ -109,9 +100,6 @@ public class MediaHandler : Handler, IHandler
             _ = args.Respond(HttpStatusCode.Unauthorized,
                 new() { ["error"] = "Authentication required." });
 
-            Console.ForegroundColor = ConsoleColor.Red;
-            Console.WriteLine($"[{nameof(SessionHandler)}]: Auth required.");
-
             return;
         }
 
@@ -121,9 +109,6 @@ public class MediaHandler : Handler, IHandler
         {
             _ = args.Respond(HttpStatusCode.BadRequest,
                 new() { ["error"] = "Invalid media data." });
-
-            Console.ForegroundColor = ConsoleColor.Red;
-            Console.WriteLine($"[{nameof(SessionHandler)}]: Invalid media data.");
 
             return;
         }
@@ -164,9 +149,6 @@ public class MediaHandler : Handler, IHandler
             _ = args.Respond(HttpStatusCode.NotFound,
                 new() { ["error"] = "Media not found." });
 
-            Console.ForegroundColor = ConsoleColor.Red;
-            Console.WriteLine($"[{nameof(SessionHandler)}]: Media not found.");
-
             return;
         }
 
@@ -185,9 +167,6 @@ public class MediaHandler : Handler, IHandler
             _ = args.Respond(HttpStatusCode.Unauthorized,
                 new() { ["error"] = "Authentication required." });
 
-            Console.ForegroundColor = ConsoleColor.Red;
-            Console.WriteLine($"[{nameof(SessionHandler)}]: Auth required.");
-
             return;
         }
 
@@ -197,9 +176,6 @@ public class MediaHandler : Handler, IHandler
         {
             _ = args.Respond(HttpStatusCode.NotFound,
                 new() { ["error"] = "Media not found." });
-
-            Console.ForegroundColor = ConsoleColor.Red;
-            Console.WriteLine($"[{nameof(SessionHandler)}]: Media not found.");
 
             return;
         }
@@ -211,9 +187,6 @@ public class MediaHandler : Handler, IHandler
             _ = args.Respond(HttpStatusCode.Forbidden,
                 new() { ["error"] = "You cannot edit this media." });
 
-            Console.ForegroundColor = ConsoleColor.Red;
-            Console.WriteLine($"[{nameof(SessionHandler)}]: Editing forbidden.");
-
             return;
         }
 
@@ -223,9 +196,6 @@ public class MediaHandler : Handler, IHandler
         {
             _ = args.Respond(HttpStatusCode.BadRequest,
                 new() { ["error"] = "Invalid media data." });
-
-            Console.ForegroundColor = ConsoleColor.Red;
-            Console.WriteLine($"[{nameof(SessionHandler)}]: Media data invalid.");
 
             return;
         }
@@ -254,9 +224,6 @@ public class MediaHandler : Handler, IHandler
             _ = args.Respond(HttpStatusCode.Unauthorized,
                 new() { ["error"] = "Authentication required." });
 
-            Console.ForegroundColor = ConsoleColor.Red;
-            Console.WriteLine($"[{nameof(SessionHandler)}]: Auth required.");
-
             return;
         }
 
@@ -267,9 +234,6 @@ public class MediaHandler : Handler, IHandler
             _ = args.Respond(HttpStatusCode.NotFound,
                 new() { ["error"] = "Media not found." });
 
-            Console.ForegroundColor = ConsoleColor.Red;
-            Console.WriteLine($"[{nameof(SessionHandler)}]: Media not found.");
-
             return;
         }
 
@@ -279,9 +243,6 @@ public class MediaHandler : Handler, IHandler
         {
             _ = args.Respond(HttpStatusCode.Forbidden,
                 new() { ["error"] = "You cannot delete this media." });
-
-            Console.ForegroundColor = ConsoleColor.Red;
-            Console.WriteLine($"[{nameof(SessionHandler)}]: Deletion forbidden.");
 
             return;
         }

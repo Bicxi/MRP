@@ -3,8 +3,7 @@ using System.Net;
 
 namespace FHTW.Swen1.MRP.Handlers;
 
-
-public sealed class SessionHandler : Handler, IHandler
+public sealed class SessionHandler: Handler, IHandler
 {
     public override bool Handle(HttpRestServerEventArgs args)
     {
@@ -15,9 +14,6 @@ public sealed class SessionHandler : Handler, IHandler
         {
             _ = args.Respond(HttpStatusCode.MethodNotAllowed,
                 new() { ["error"] = "Method not allowed." });
-
-            Console.ForegroundColor = ConsoleColor.Red;
-            Console.WriteLine($"[{nameof(SessionHandler)}]: {args.Method} not allowed");
 
             return true;
         }

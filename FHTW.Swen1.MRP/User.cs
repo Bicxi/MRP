@@ -15,7 +15,6 @@ public sealed class User : Atom<User>, IAtom, _IAtom
         set { _id = Convert.ToInt32(value); }
     }
 
-
     protected override void _CheckEditingSession(EditState state)
     {
         if (state == EditState.Saving && _id == 0 && _EditingSession is null) { return; }
@@ -31,7 +30,6 @@ public sealed class User : Atom<User>, IAtom, _IAtom
         }
     }
 
-
     public string UserName
     {
         get; set;
@@ -44,7 +42,6 @@ public sealed class User : Atom<User>, IAtom, _IAtom
 
         _Passwd = password;
     }
-
 
     internal static string? _HashPassword(string userName, string password)
     {

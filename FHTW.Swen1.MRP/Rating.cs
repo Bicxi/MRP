@@ -1,10 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿namespace FHTW.Swen1.MRP;
 
-namespace FHTW.Swen1.MRP;
-
-public sealed class Rating : Atom<Rating>, IAtom, _IAtom
+public sealed class Rating: Atom<Rating>, IAtom, _IAtom
 {
     private int _id;
     public Rating() { }

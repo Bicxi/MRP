@@ -4,8 +4,7 @@ using FHTW.Swen1.MRP;
 using System.Data;
 using Npgsql;
 
-
-public abstract class Repository<T> : IRepository<T> where T : class, IAtom, new()
+public abstract class Repository<T>: IRepository<T> where T : class, IAtom, new()
 {
     protected static IDbConnection _GetConnection()
     {
@@ -44,16 +43,13 @@ public abstract class Repository<T> : IRepository<T> where T : class, IAtom, new
         throw new NotSupportedException($"No repository registered for {typeof(Z).Name}.");
     }
 
-
     protected virtual string _Pk
     {
         get { return "ID"; }
     }
 
     protected abstract string _TableName { get; }
-
     protected abstract T _Refresh(T obj, IDataReader re);
-
 
     public virtual T? Get(object id, Session? session = null)
     {
