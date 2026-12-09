@@ -5,6 +5,7 @@ using System.Security;
 public class Media: Atom<Media>, IAtom, _IAtom
 {
     private int _id;
+    public int Id => _id;
     public Media() { }
     protected override object _ObjectID
     {
@@ -52,7 +53,7 @@ public class Media: Atom<Media>, IAtom, _IAtom
         if (type != "MOVIE" && type != "SERIES" && type != "GAME")
             return false;
 
-        if (ReleaseYear is int year && (year <= 0 || year > 2026))
+        if (ReleaseYear is int year && (year <= 0 || year > DateTime.Now.Year + 1))
             return false;
 
         if (Genres == null)

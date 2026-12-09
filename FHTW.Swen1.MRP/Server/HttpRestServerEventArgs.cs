@@ -66,12 +66,12 @@ public class HttpRestServerEventArgs: EventArgs
 
     public bool Responded { get; set; } = false;
 
-    public async Task Respond(HttpStatusCode statusCode, JsonObject? content = null)
+    public void Respond(HttpStatusCode statusCode, JsonObject? content = null)
     {
-        await RespondAsync((int) statusCode, content);
+        Respond((int) statusCode, content);
     }
 
-    public async Task RespondAsync(int statusCode, JsonObject? content = null)
+    public void Respond(int statusCode, JsonObject? content = null)
     {
         HttpListenerResponse response = Context.Response;
         response.StatusCode = statusCode;
@@ -85,9 +85,9 @@ public class HttpRestServerEventArgs: EventArgs
         response.ContentLength64 = buffer.Length;
         response.ContentType = "application/json";
 
-        await response.OutputStream.WriteAsync(buffer, 0, buffer.Length);
+        using Stream output = response.OutputStream;
+        output.Write(buffer, 0, buffer.Length);
 
-        response.Close();
         Responded = true;
     }
 }

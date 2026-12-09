@@ -5,10 +5,10 @@ namespace FHTW.Swen1.MRP;
 
 internal class Program
 {
-    static async Task Main(string[] args)
+    static void Main(string[] args)
     {
         HttpRestServer server = new();
         server.RequestReceived += Handler.HandleEvent;
-        await server.Run();
+        server.Run();
     }
 }

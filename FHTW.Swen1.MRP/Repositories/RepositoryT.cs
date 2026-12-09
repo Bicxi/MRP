@@ -8,16 +8,8 @@ public abstract class Repository<T>: IRepository<T> where T : class, IAtom, new(
 {
     protected static IDbConnection _GetConnection()
     {
-        var connection = new NpgsqlConnection(
-            "Host=localhost;" +
-            "Port=5432;" +
-            "Database=mrp;" +
-            "Username=postgres;" +
-            "Password=mysecretpassword;");
-
+        var connection = new NpgsqlConnection(DbConfig.ConnectionString);
         connection.Open();
-
-        Console.WriteLine("Database connection successful!");
             
         return connection;
     }

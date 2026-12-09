@@ -4,16 +4,9 @@ using Npgsql;
 
 public static class SessionRepository
 {
-    private static readonly string _ConnectionString =
-        "Host=localhost;" +
-        "Port=5432;" +
-        "Database=mrp;" +
-        "Username=postgres;" +
-        "Password=mysecretpassword;";
-
     public static void Save(string tokenHash, int userId, DateTime expiresAt)
     {
-        using var cn = new NpgsqlConnection(_ConnectionString);
+        using var cn = new NpgsqlConnection(DbConfig.ConnectionString);
         cn.Open();
 
         using var cmd = new NpgsqlCommand(
@@ -29,7 +22,7 @@ public static class SessionRepository
 
     public static int? GetUserId(string tokenHash)
     {
-        using var cn = new NpgsqlConnection(_ConnectionString);
+        using var cn = new NpgsqlConnection(DbConfig.ConnectionString);
         cn.Open();
 
         using var cmd = new NpgsqlCommand(
@@ -46,7 +39,7 @@ public static class SessionRepository
 
     public static void Delete(string tokenHash)
     {
-        using var cn = new NpgsqlConnection(_ConnectionString);
+        using var cn = new NpgsqlConnection(DbConfig.ConnectionString);
         cn.Open();
 
         using var cmd = new NpgsqlCommand("DELETE FROM SESSIONS WHERE TOKENHASH = @hash", cn);

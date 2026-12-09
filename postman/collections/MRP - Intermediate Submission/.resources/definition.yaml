@@ -4,6 +4,7 @@ variables:
   baseUrl: http://localhost:8080
   token: ""
   mediaId: "1"
+  userId: ""
 auth:
   - id: fe48cea1-0dc7-4c24-a4aa-d436796707d8
     type: bearer

@@ -35,8 +35,7 @@ public class MediaHandler: Handler, IHandler
                     return true;
                 }
 
-                _ = args.Respond(HttpStatusCode.MethodNotAllowed,
-                    new() { ["error"] = "Method not allowed." });
+                args.Respond(HttpStatusCode.MethodNotAllowed, new() { ["error"] = "Method not allowed." });
 
                 return true;
             }
@@ -64,29 +63,25 @@ public class MediaHandler: Handler, IHandler
                 }
             }
 
-            _ = args.Respond(HttpStatusCode.NotFound,
-                new() { ["error"] = "Endpoint not found." });
+            args.Respond(HttpStatusCode.NotFound, new() { ["error"] = "Endpoint not found." });
 
             return true;
         }
         catch (JsonException)
         {
-            _ = args.Respond(HttpStatusCode.BadRequest,
-                new() { ["error"] = "Invalid JSON format." });
+            args.Respond(HttpStatusCode.BadRequest, new() { ["error"] = "Invalid JSON format." });
 
             return true;
         }
         catch (System.Security.SecurityException)
-{
-    _ = args.Respond(HttpStatusCode.Forbidden,
-        new() { ["error"] = "You are not allowed to modify this resource." });
+        {
+            args.Respond(HttpStatusCode.Forbidden, new() { ["error"] = "You are not allowed to modify this resource." });
 
-    return true;
-}
+            return true;
+        }
         catch (Exception ex)
         {
-            _ = args.Respond(HttpStatusCode.InternalServerError,
-                new() { ["error"] = "Internal server error." });
+            args.Respond(HttpStatusCode.InternalServerError, new() { ["error"] = "Internal server error: " + ex.Message });
 
             return true;
         }
@@ -97,8 +92,7 @@ public class MediaHandler: Handler, IHandler
     {
         if (args.Session?.Valid != true || args.Session.User == null)
         {
-            _ = args.Respond(HttpStatusCode.Unauthorized,
-                new() { ["error"] = "Authentication required." });
+            args.Respond(HttpStatusCode.Unauthorized, new() { ["error"] = "Authentication required." });
 
             return;
         }
@@ -107,8 +101,7 @@ public class MediaHandler: Handler, IHandler
 
         if (media == null || !media.IsValid())
         {
-            _ = args.Respond(HttpStatusCode.BadRequest,
-                new() { ["error"] = "Invalid media data." });
+            args.Respond(HttpStatusCode.BadRequest, new() { ["error"] = "Invalid media data." });
 
             return;
         }
@@ -120,8 +113,7 @@ public class MediaHandler: Handler, IHandler
         media.BeginEdit(args.Session);
         media.Save();
 
-        _ = args.Respond(HttpStatusCode.Created,
-            JsonSerializer.SerializeToNode(media, _jsonOptions)!.AsObject());
+        args.Respond(HttpStatusCode.Created, JsonSerializer.SerializeToNode(media, _jsonOptions)!.AsObject());
 
         Console.ForegroundColor = ConsoleColor.Green;
         Console.WriteLine($"[{nameof(SessionHandler)}]: Media created.");
@@ -132,8 +124,7 @@ public class MediaHandler: Handler, IHandler
     {
         IEnumerable<Media> media = _repository.GetAll();
 
-        _ = args.Respond(HttpStatusCode.OK,
-            new(){["media"] = JsonSerializer.SerializeToNode(media, _jsonOptions)});
+        args.Respond(HttpStatusCode.OK, new(){["media"] = JsonSerializer.SerializeToNode(media, _jsonOptions)});
 
         Console.ForegroundColor = ConsoleColor.Green;
         Console.WriteLine($"[{nameof(SessionHandler)}]: All media received.");
@@ -146,14 +137,12 @@ public class MediaHandler: Handler, IHandler
 
         if (media == null)
         {
-            _ = args.Respond(HttpStatusCode.NotFound,
-                new() { ["error"] = "Media not found." });
+            args.Respond(HttpStatusCode.NotFound, new() { ["error"] = "Media not found." });
 
             return;
         }
 
-        _ = args.Respond(HttpStatusCode.OK,
-            JsonSerializer.SerializeToNode(media, _jsonOptions)!.AsObject());
+        args.Respond(HttpStatusCode.OK, JsonSerializer.SerializeToNode(media, _jsonOptions)!.AsObject());
 
         Console.ForegroundColor = ConsoleColor.Green;
         Console.WriteLine($"[{nameof(SessionHandler)}]: Media found.");
@@ -164,8 +153,7 @@ public class MediaHandler: Handler, IHandler
     {
         if (args.Session?.Valid != true || args.Session.User == null)
         {
-            _ = args.Respond(HttpStatusCode.Unauthorized,
-                new() { ["error"] = "Authentication required." });
+            args.Respond(HttpStatusCode.Unauthorized, new() { ["error"] = "Authentication required." });
 
             return;
         }
@@ -174,8 +162,7 @@ public class MediaHandler: Handler, IHandler
 
         if (existingMedia == null)
         {
-            _ = args.Respond(HttpStatusCode.NotFound,
-                new() { ["error"] = "Media not found." });
+            args.Respond(HttpStatusCode.NotFound, new() { ["error"] = "Media not found." });
 
             return;
         }
@@ -184,8 +171,7 @@ public class MediaHandler: Handler, IHandler
 
         if (existingMedia.CreatedBy != userId)
         {
-            _ = args.Respond(HttpStatusCode.Forbidden,
-                new() { ["error"] = "You cannot edit this media." });
+            args.Respond(HttpStatusCode.Forbidden, new() { ["error"] = "You cannot edit this media." });
 
             return;
         }
@@ -194,8 +180,7 @@ public class MediaHandler: Handler, IHandler
 
         if (updatedMedia == null || !updatedMedia.IsValid())
         {
-            _ = args.Respond(HttpStatusCode.BadRequest,
-                new() { ["error"] = "Invalid media data." });
+            args.Respond(HttpStatusCode.BadRequest, new() { ["error"] = "Invalid media data." });
 
             return;
         }
@@ -210,8 +195,7 @@ public class MediaHandler: Handler, IHandler
         existingMedia.BeginEdit(args.Session);
         existingMedia.Save();
 
-        _ = args.Respond(HttpStatusCode.OK,
-            JsonSerializer.SerializeToNode(updatedMedia, _jsonOptions)!.AsObject());
+        args.Respond(HttpStatusCode.OK, JsonSerializer.SerializeToNode(existingMedia, _jsonOptions)!.AsObject());
 
         Console.ForegroundColor = ConsoleColor.Green;
         Console.WriteLine($"[{nameof(SessionHandler)}]: Updated media.");
@@ -221,8 +205,7 @@ public class MediaHandler: Handler, IHandler
     {
         if (args.Session?.Valid != true || args.Session.User == null)
         {
-            _ = args.Respond(HttpStatusCode.Unauthorized,
-                new() { ["error"] = "Authentication required." });
+            args.Respond(HttpStatusCode.Unauthorized, new() { ["error"] = "Authentication required." });
 
             return;
         }
@@ -231,8 +214,7 @@ public class MediaHandler: Handler, IHandler
 
         if (media == null)
         {
-            _ = args.Respond(HttpStatusCode.NotFound,
-                new() { ["error"] = "Media not found." });
+            args.Respond(HttpStatusCode.NotFound, new() { ["error"] = "Media not found." });
 
             return;
         }
@@ -241,8 +223,7 @@ public class MediaHandler: Handler, IHandler
 
         if (media.CreatedBy != userId)
         {
-            _ = args.Respond(HttpStatusCode.Forbidden,
-                new() { ["error"] = "You cannot delete this media." });
+            args.Respond(HttpStatusCode.Forbidden, new() { ["error"] = "You cannot delete this media." });
 
             return;
         }
@@ -250,8 +231,7 @@ public class MediaHandler: Handler, IHandler
         media.BeginEdit(args.Session);
         media.Delete();
 
-        _ = args.Respond(HttpStatusCode.OK,
-            new() { ["message"] = "Media deleted successfully." });
+        args.Respond(HttpStatusCode.OK, new() { ["message"] = "Media deleted successfully." });
 
         Console.ForegroundColor = ConsoleColor.Green;
         Console.WriteLine($"[{nameof(SessionHandler)}]: Deletion successfull.");

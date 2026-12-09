@@ -35,8 +35,7 @@ public abstract class Handler: IHandler
     {
         if (args.InvalidJson)
         {
-            _ = args.Respond(System.Net.HttpStatusCode.BadRequest,
-                new() { ["error"] = "Invalid JSON format." });
+            args.Respond(System.Net.HttpStatusCode.BadRequest, new() { ["error"] = "Invalid JSON format." });
 
             return;
         }

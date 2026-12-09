@@ -9,7 +9,7 @@ internal class VersionHandler: Handler, IHandler
     {
         if((args.Method == HttpMethod.Get) && (args.Path == "/version"))
         {
-            _ = args.Respond(HttpStatusCode.OK, new() { ["version"] = "1.0" });
+            args.Respond(HttpStatusCode.OK, new() { ["version"] = "1.0" });
             return true;
         }
 

@@ -13,7 +13,7 @@ public sealed class HttpRestServer
     public HttpRestServer(int port = 8080)
     {
         _Listener = new();
-        _Listener.Prefixes.Add($"http://+:{port}/");
+        _Listener.Prefixes.Add($"http://localhost:{port}/");
     }
 
     public bool Running { get; private set;}
@@ -25,7 +25,7 @@ public sealed class HttpRestServer
         _Listener.Close();
     }
 
-    public async Task Run()
+    public void Run()
     {
         _Listener.Start();
         Running = true;
@@ -36,7 +36,7 @@ public sealed class HttpRestServer
 
             try
             {
-                context = await _Listener.GetContextAsync();
+                context = _Listener.GetContext();
             }
             catch(HttpListenerException)
             {
@@ -47,7 +47,7 @@ public sealed class HttpRestServer
                 break;
             }
 
-            _ = Task.Run(async () =>
+            _ = Task.Run(() =>
             {
                 try
                 {
@@ -56,8 +56,7 @@ public sealed class HttpRestServer
 
                     if (!args.Responded)
                     {
-                        await args.Respond(HttpStatusCode.NotFound,
-                            new() { ["error"] = "Endpoint not found." });
+                        args.Respond(HttpStatusCode.NotFound, new() { ["error"] = "Endpoint not found." });
                     }
                 }
                 catch (Exception ex)
@@ -70,7 +69,6 @@ public sealed class HttpRestServer
             });
         }
 
-        Console.ForegroundColor = ConsoleColor.White;
         Running = false;
     }
 }

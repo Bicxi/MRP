@@ -12,8 +12,7 @@ public sealed class SessionHandler: Handler, IHandler
 
         if (args.Method != HttpMethod.Post)
         {
-            _ = args.Respond(HttpStatusCode.MethodNotAllowed,
-                new() { ["error"] = "Method not allowed." });
+            args.Respond(HttpStatusCode.MethodNotAllowed, new() { ["error"] = "Method not allowed." });
 
             return true;
         }
@@ -25,8 +24,7 @@ public sealed class SessionHandler: Handler, IHandler
 
             if (string.IsNullOrWhiteSpace(username) || string.IsNullOrWhiteSpace(password))
             {
-                _ = args.Respond(HttpStatusCode.BadRequest,
-                    new() { ["error"] = "Username and password are required." });
+                args.Respond(HttpStatusCode.BadRequest, new() { ["error"] = "Username and password are required." });
 
                 return true;
             }
@@ -35,22 +33,19 @@ public sealed class SessionHandler: Handler, IHandler
 
             if (!session.Valid)
             {
-                _ = args.Respond(HttpStatusCode.Unauthorized,
-                    new() { ["error"] = "Invalid username or password." });
+                args.Respond(HttpStatusCode.Unauthorized, new() { ["error"] = "Invalid username or password." });
 
                 return true;
             }
-            
-            _ = args.Respond(HttpStatusCode.OK,
-                new() { ["token"] = session.Token });
+
+            args.Respond(HttpStatusCode.OK, new() { ["token"] = session.Token, ["userId"] = session.User!.Id });
 
             Console.ForegroundColor = ConsoleColor.Green;
             Console.WriteLine($"[{nameof(SessionHandler)}]: Handled {args.Method} {args.Path}.");
         }
         catch (Exception ex)
         {
-            _ = args.Respond(HttpStatusCode.InternalServerError,
-                new() { ["error"] = "Internal server error." });
+            args.Respond(HttpStatusCode.InternalServerError, new() { ["error"] = "Internal server error." });
 
             Console.ForegroundColor = ConsoleColor.Red;
             Console.WriteLine($"[{nameof(SessionHandler)}]: {ex.Message}");

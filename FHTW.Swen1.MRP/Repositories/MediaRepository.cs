@@ -45,8 +45,7 @@ public sealed class MediaRepository: Repository<Media>, IRepository<Media>
                 "AGERESTRICTION = @age " +
                 "WHERE ID = @id AND CREATEDBY = @createdBy");
 
-            cmd
-                .WithParam("@title", obj.Title)
+            cmd.WithParam("@title", obj.Title)
                 .WithParam("@description", (object?)obj.Description ?? DBNull.Value)
                 .WithParam("@type", obj.MediaType.ToUpperInvariant())
                 .WithParam("@year", (object?)obj.ReleaseYear ?? DBNull.Value)

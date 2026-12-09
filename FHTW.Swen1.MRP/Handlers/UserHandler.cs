@@ -29,8 +29,7 @@ public sealed class UserHandler: Handler, IHandler
                     return true;
                 }
 
-                _ = args.Respond(HttpStatusCode.MethodNotAllowed,
-                        new() { ["error"] = "Method not allowed." });
+                args.Respond(HttpStatusCode.MethodNotAllowed, new() { ["error"] = "Method not allowed." });
 
                 return true;
             }
@@ -93,32 +92,25 @@ public sealed class UserHandler: Handler, IHandler
                 //if sub=recommendations will be added here
             }
 
-            _ = args.Respond(HttpStatusCode.NotFound,
-                new() { ["error"] = "Endpoint not found." });
+            args.Respond(HttpStatusCode.NotFound, new() { ["error"] = "Endpoint not found." });
 
             return true;
         }
         catch (JsonException)
         {
-            _ = args.Respond(HttpStatusCode.BadRequest,
-                new() { ["error"] = "Invalid JSON format." });
+            args.Respond(HttpStatusCode.BadRequest, new() { ["error"] = "Invalid JSON format." });
 
             return true;
         }
         catch (System.Security.SecurityException)
         {
-            _ = args.Respond(HttpStatusCode.Forbidden,
-                new() { ["error"] = "You are not allowed to modify this user." });
+            args.Respond(HttpStatusCode.Forbidden, new() { ["error"] = "You are not allowed to modify this user." });
 
             return true;
         }
         catch (Exception ex)
         {
-            _ = args.Respond(HttpStatusCode.InternalServerError,
-                new() { ["error"] = "Internal server error." });
-
-            Console.ForegroundColor = ConsoleColor.Red;
-            Console.WriteLine($"[{nameof(SessionHandler)}]: {ex.Message}");
+            args.Respond(HttpStatusCode.InternalServerError, new() { ["error"] = "Internal server error: " + ex.Message });
 
             return true;
         }
@@ -135,24 +127,21 @@ public sealed class UserHandler: Handler, IHandler
 
             if (string.IsNullOrWhiteSpace(username) || string.IsNullOrWhiteSpace(password))
             {
-                _ = args.Respond(HttpStatusCode.BadRequest,
-                    new() { ["error"] = "Username and password required." });
+                args.Respond(HttpStatusCode.BadRequest, new() { ["error"] = "Username and password required." });
 
                 return;
             }
 
             if (username.Length < 5 || username.Length > 50)
             {
-                _ = args.Respond(HttpStatusCode.BadRequest,
-                    new() { ["error"] = "Username must have 5-50 characters." });
+                args.Respond(HttpStatusCode.BadRequest, new() { ["error"] = "Username must have 5-50 characters." });
 
                 return;
             }
 
             if (password.Length < 6)
             {
-                _ = args.Respond(HttpStatusCode.BadRequest,
-                    new() { ["error"] = "Password must have at least 6 characters." });
+                args.Respond(HttpStatusCode.BadRequest, new() { ["error"] = "Password must have at least 6 characters." });
 
                 return;
             }
@@ -162,26 +151,26 @@ public sealed class UserHandler: Handler, IHandler
             user.SetPassword(password);
             user.Save();
 
-            _ = args.Respond(HttpStatusCode.Created,
+            args.Respond(HttpStatusCode.Created,
                 new()
                 {
                     ["message"] = "User registered successfully.",
+                    ["id"] = user.Id,
                     ["username"] = user.UserName
                 });
         }
         catch (PostgresException ex) when (ex.SqlState == "23505")
         {
-            _ = args.Respond(HttpStatusCode.Conflict,
-                new() { ["error"] = "Username already exists." });
+            args.Respond(HttpStatusCode.Conflict, new() { ["error"] = "Username already exists." });
+        }
+        catch (PostgresException ex) when (ex.SqlState == "23503")
+        {
+            args.Respond(HttpStatusCode.Conflict, new() { ["error"] = "User owns media entries and can't be deleted." });
         }
         catch (Exception ex)
         {
 
-            _ = args.Respond(HttpStatusCode.InternalServerError,
-                new() { ["error"] = "Internal server error." });
-
-            Console.ForegroundColor = ConsoleColor.Red;
-            Console.WriteLine($"[{nameof(SessionHandler)}]: {ex.Message}");
+            args.Respond(HttpStatusCode.InternalServerError, new() { ["error"] = "Internal server error: " + ex.Message });
         }
     }
 
@@ -191,14 +180,12 @@ public sealed class UserHandler: Handler, IHandler
 
         if (user == null)
         {
-            _ = args.Respond(HttpStatusCode.NotFound,
-                new() { ["error"] = "User not found." });
+            args.Respond(HttpStatusCode.NotFound, new() { ["error"] = "User not found." });
 
             return;
         }
 
-        _ = args.Respond(HttpStatusCode.OK,
-            JsonSerializer.SerializeToNode(user, _jsonOptions)!.AsObject());
+        args.Respond(HttpStatusCode.OK, JsonSerializer.SerializeToNode(user, _jsonOptions)!.AsObject());
 
         Console.ForegroundColor = ConsoleColor.Green;
         Console.WriteLine($"[{nameof(SessionHandler)}]: User found.");
@@ -208,8 +195,7 @@ public sealed class UserHandler: Handler, IHandler
     {
         if (args.Session?.Valid != true || args.Session.User == null)
         {
-            _ = args.Respond(HttpStatusCode.Unauthorized,
-                new() { ["error"] = "Authentication required." });
+            args.Respond(HttpStatusCode.Unauthorized, new() { ["error"] = "Authentication required." });
 
             return;
         }
@@ -218,8 +204,7 @@ public sealed class UserHandler: Handler, IHandler
 
         if (user == null)
         {
-            _ = args.Respond(HttpStatusCode.NotFound,
-                new() { ["error"] = "User not found." });
+            args.Respond(HttpStatusCode.NotFound, new() { ["error"] = "User not found." });
 
             return;
         }
@@ -228,8 +213,7 @@ public sealed class UserHandler: Handler, IHandler
 
         if (id != userId)
         {
-            _ = args.Respond(HttpStatusCode.Forbidden,
-                new() { ["error"] = "You cannot delete other users." });
+            args.Respond(HttpStatusCode.Forbidden, new() { ["error"] = "You cannot delete other users." });
 
             return;
         }
@@ -237,8 +221,7 @@ public sealed class UserHandler: Handler, IHandler
         user.BeginEdit(args.Session);
         user.Delete();
 
-        _ = args.Respond(HttpStatusCode.OK,
-            new() { ["message"] = "User deleted successfully." });
+        args.Respond(HttpStatusCode.OK, new() { ["message"] = "User deleted successfully." });
 
         Console.ForegroundColor = ConsoleColor.Green;
         Console.WriteLine($"[{nameof(SessionHandler)}]: Deletion successfull.");
