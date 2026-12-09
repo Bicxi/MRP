@@ -1,11 +1,7 @@
 ﻿namespace FHTW.Swen1.MRP;
 
 using FHTW.Swen1.MRP.Repositories;
-
 using System.Security;
-
-
-
 
 public abstract class Atom<T> : IAtom, _IAtom where T : class, IAtom, new()
 {
