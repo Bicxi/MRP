@@ -1,0 +1,12 @@
+$kind: http-request
+name: "Call Media Path Wrong Method (Expected: 405)"
+url: "{{baseUrl}}/api/media"
+method: PATCH
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: ""
+auth:
+  type: noauth
+order: 11000

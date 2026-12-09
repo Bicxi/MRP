@@ -1,0 +1,5 @@
+$kind: http-request
+description: NOT YET IMPLEMENTED
+url: "{{baseUrl}}/api/users/{{userId}}/ratings"
+method: GET
+order: 6000

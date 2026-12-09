@@ -1,0 +1,16 @@
+$kind: http-request
+description: Change username, if one already exists.
+url: "{{baseUrl}}/api/users/register"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "username": "user6",
+      "password": "pass123"
+    }
+auth:
+  type: noauth
+order: 1000

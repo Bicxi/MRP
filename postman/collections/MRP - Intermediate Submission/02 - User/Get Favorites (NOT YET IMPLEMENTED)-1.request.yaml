@@ -1,0 +1,6 @@
+$kind: http-request
+name: Get Favorites (NOT YET IMPLEMENTED)
+description: NOT YET IMPLEMENTED
+url: "{{baseUrl}}/api/users/1/ratings"
+method: GET
+order: 2000

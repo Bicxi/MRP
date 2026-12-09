@@ -1,0 +1,31 @@
+$kind: http-request
+url: "{{baseUrl}}/api/media"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "title": "Inception",
+      "description": "Sci-fi thriller",
+      "mediaType": "SERIES",
+      "releaseYear": 2010,
+      "genres": [
+        "sci-fi",
+        "thriller"
+      ],
+      "ageRestriction": 12
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      if (pm.response.code === 200 || pm.response.code === 201) {
+          const response = pm.response.json();
+          if (response.id) {
+              pm.collectionVariables.set('mediaId', response.id);
+              console.log('Media ID saved: ' + response.id);
+          }
+      }
+    language: text/javascript
+order: 2000

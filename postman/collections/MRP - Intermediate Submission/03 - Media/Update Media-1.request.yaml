@@ -1,0 +1,29 @@
+$kind: http-request
+name: Update Media
+description: |-
+  1: Login User with  
+  {   
+  "username": "user1",   
+  "password": "pass123"  
+  }
+
+  2: Use 1 for {{mediaId}}
+url: "{{baseUrl}}/api/media/{{mediaId}}"
+method: PUT
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "title": "Inception Updated",
+      "description": "Updated sci-fi thriller description",
+      "mediaType": "MOVIE",
+      "releaseYear": 2010,
+      "genres": [
+        "sci-fi",
+        "action"
+      ],
+      "ageRestriction": 16
+    }
+order: 6000

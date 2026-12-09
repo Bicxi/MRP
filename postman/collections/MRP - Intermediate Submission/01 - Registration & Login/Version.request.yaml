@@ -1,0 +1,5 @@
+$kind: http-request
+description: Basically test, if MRP API is running.
+url: "{{baseUrl}}/version"
+method: GET
+order: 3000

@@ -1,0 +1,12 @@
+$kind: collection
+description: HTTP Server, User Registration, Login, Token Handling, Media CRUD and PostgreSQL Persistence
+variables:
+  baseUrl: http://localhost:8080
+  token: ""
+  mediaId: "1"
+auth:
+  - id: fe48cea1-0dc7-4c24-a4aa-d436796707d8
+    type: bearer
+    name: bearer auth
+    credentials:
+      token: "{{token}}"

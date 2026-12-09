@@ -1,0 +1,11 @@
+$kind: http-request
+name: "Delete Wrong User (Expectede: 403)"
+description: |-
+  1: Login User with  
+  {   
+  "username": "user1",   
+  "password": "pass123"  
+  }
+url: "{{baseUrl}}/api/users/6/profile"
+method: DELETE
+order: 7000

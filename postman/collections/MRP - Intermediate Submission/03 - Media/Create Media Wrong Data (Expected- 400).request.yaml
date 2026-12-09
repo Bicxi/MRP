@@ -1,0 +1,32 @@
+$kind: http-request
+name: "Create Media Wrong Data (Expected: 400)"
+url: "{{baseUrl}}/api/media"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "title": "Interstellar",
+      "description": "Sci-fi thriller",
+      "mediaType": "XY",
+      "releaseYear": 2010,
+      "genres": [
+        "sci-fi",
+        "thriller"
+      ],
+      "ageRestriction": 12
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      if (pm.response.code === 200 || pm.response.code === 201) {
+          const response = pm.response.json();
+          if (response.id) {
+              pm.collectionVariables.set('mediaId', response.id);
+              console.log('Media ID saved: ' + response.id);
+          }
+      }
+    language: text/javascript
+order: 1000

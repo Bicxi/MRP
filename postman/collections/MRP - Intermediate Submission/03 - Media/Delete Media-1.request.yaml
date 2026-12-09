@@ -1,0 +1,6 @@
+$kind: http-request
+name: Delete Media
+description: Try through a few low numbers as {{mediaId}}
+url: "{{baseUrl}}/api/media/{{mediaId}}"
+method: DELETE
+order: 8344
